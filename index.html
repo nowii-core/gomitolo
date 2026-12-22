@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Gomitolo</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud" class="hidden">
+  <button id="pause" aria-label="Pausa">II</button>
+  <div class="chip" id="name"></div>
+  <div class="chip"><i class="dot"></i><b id="coins">0</b> · <b id="time">0:00</b></div>
+</div>
+<div id="bar" class="hidden"><i id="fill"></i></div>
+<div id="toast"></div>
+<div id="controls" class="hidden">
+  <div id="stick"><div id="knob"></div></div>
+  <button id="jump"><span>SALTA</span><small>tieni premuto</small></button>
+</div>
+<div id="fade"></div>
+
+<section id="home" class="screen">
+  <h1>GOMITOLO</h1>
+  <p id="progress"></p>
+  <button class="main" data-act="continue">Gioca</button>
+  <button class="ghost" data-act="levels">Livelli</button>
+  <button class="ghost" data-act="settings">Impostazioni</button>
+</section>
+
+<section id="levels" class="screen hidden">
+  <header><button class="back" data-act="home">‹</button><h2 id="worldName"></h2><span></span></header>
+  <nav id="worlds"></nav>
+  <div id="grid"></div>
+</section>
+
+<section id="settings" class="screen hidden">
+  <header><button class="back" data-act="closeSettings">‹</button><h2>Impostazioni</h2><span></span></header>
+  <div class="list">
+    <label>Musica <input type="range" data-set="music" min="0" max="100"></label>
+    <label>Effetti <input type="range" data-set="sfx" min="0" max="100"></label>
+    <label>Grafica <select data-set="quality"><option value="alta">Alta</option><option value="media">Media</option><option value="bassa">Bassa</option></select></label>
+    <label>Telecamera <select data-set="camera"><option value="vicina">Vicina</option><option value="normale">Normale</option><option value="lontana">Lontana</option></select></label>
+    <label>Tasto salto <select data-set="side"><option value="destra">A destra</option><option value="sinistra">A sinistra</option></select></label>
+    <label>Vibrazione <input type="checkbox" data-set="vibrate"></label>
+    <label>Allenamento <input type="checkbox" data-set="practice"></label>
+    <label>Sblocca tutti i livelli <input type="checkbox" data-set="unlock"></label>
+    <button class="ghost" data-act="wipe">Azzera progressi</button>
+    <p class="help">Telefono: joystick e SALTA. PC: WASD o frecce, Spazio, Esc.<br>Più tieni premuto SALTA, più il salto è alto e lungo.</p>
+  </div>
+</section>
+
+<section id="panel" class="screen hidden">
+  <h2 id="title"></h2>
+  <div id="stars"></div>
+  <p id="info"></p>
+  <button class="main" data-act="next" id="next">Avanti</button>
+  <button class="ghost" data-act="retry">Ricomincia</button>
+  <button class="ghost" data-act="settings">Impostazioni</button>
+  <button class="ghost" data-act="levels">Livelli</button>
+  <button class="ghost" data-act="home">Menu principale</button>
+</section>
+
+<script src="js/three.min.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/env.js"></script>
+<script src="js/world.js"></script>
+<script src="js/sculpt.js"></script>
+<script src="js/player.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
